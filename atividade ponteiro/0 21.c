@@ -11,13 +11,14 @@ Ola, arquivo!*/
 
 
 int main(){
-    FILE *arq = fopen("saida21.txt", "w");
+FILE *arq = fopen("./arq/saida21.txt", "r");
 
     if(arq == NULL){
-        printf("Erro");
-        return 1;
+        arq = fopen("./arq/saida21.txt", "w");
+        if(arq == NULL){
+            return 1;
+        }
     }
-
     fprintf(arq, "nuuuu ze");
     fclose(arq);
 }

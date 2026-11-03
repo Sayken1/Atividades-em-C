@@ -11,13 +11,16 @@ Dobro: 42*/
 int numero;
 
 int main(){
-    FILE *arq = fopen("numero22.txt", "r");
+FILE *arq = fopen("./arq/numero22.txt", "r");
 
     if(arq == NULL){
-        printf("Erro ao abrir arquivo");
-        return 1;
+        arq = fopen("./arq/numero22.txt", "w");
+        if(arq == NULL){
+            return 1;
+        }
     }
-    fprintf("Digite um numero:\n");
+    
+    fprintf(arq,"Digite um numero:\n");
     fscanf(arq, "%d", &numero);
     fclose(arq);
 

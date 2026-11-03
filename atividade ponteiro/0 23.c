@@ -9,17 +9,18 @@ Conteúdo de numeros.txt:
 
 #include <stdio.h>
 
-int i;
 
 int main(){
-    FILE *arq = fopen("numeros23.txt", "w");
+    FILE *arq = fopen("./arq/numeros23.txt", "r");
 
     if(arq == NULL){
-        printf("Erro");
-        return 1;
+        arq = fopen("./arq/numeros23.txt", "w");
+        if(arq == NULL){
+            return 1;
+        }
     }
 
-    for(i = 1; i <= 10; i++){
+    for(int i = 1; i <= 10; i++){
         fprintf(arq, "%d\n", i);
     }
 

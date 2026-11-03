@@ -12,22 +12,37 @@ Soma: 50
 
 #include <stdio.h>
 
-int numero;
-int soma = 0;
+int main() {
+    int numero;
+    int soma = 0;
 
-int main(){
-    FILE *arq = fopen("numeros24.txt", "r");
-
+    // 1. Abre para escrita/anexar o novo número digitado
+    FILE *arq = fopen("./arq/numeros24.txt", "a");
     if(arq == NULL){
-        printf("Erro");
+        // Se não existir, tenta criar com "w"
+        arq = fopen("./arq/numeros24.txt", "w");
+        if(arq == NULL){
+            return 1;
+        }
+    }
+
+    printf("Digite um numero:\n");
+    scanf("%d", &numero);
+    fprintf(arq, "%d ", numero); // Adiciona o número no final
+    fclose(arq); // Fecha o arquivo após escrever
+
+    // 2. Abre novamente o arquivo APENAS para leitura ("r")
+    arq = fopen("./arq/numeros24.txt", "r");
+    if (arq == NULL) {
         return 1;
     }
 
+    // 3. Lê todos os números do arquivo e acumula a soma
     while(fscanf(arq, "%d", &numero) == 1){
         soma = soma + numero;
     }
 
-    fclose(arq);
+    fclose(arq); // Fecha o arquivo após terminar a leitura
 
-    printf("Soma: %d", soma);
+    printf("Soma: %d\n", soma);
 }

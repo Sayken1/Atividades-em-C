@@ -14,13 +14,16 @@ int caractere;
 int linhas = 0;
 
 int main(){
-    FILE *arq = fopen("texto25.txt", "r");
+     
+    FILE *arq = fopen("./arq/texto25.txt", "r");
 
     if(arq == NULL){
-        printf("Erro");
-        return 1;
+        arq = fopen("./arq/texto25.txt", "w");
+        if(arq == NULL){
+            return 1;
+        }
     }
-
+    
     while((caractere = fgetc(arq)) != EOF){
         if(caractere == '\n'){
             linhas++;
