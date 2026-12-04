@@ -1,0 +1,8 @@
+FILE *arq = fopen("./arq/.txt", "r");
+
+    if(arq == NULL){
+        arq = fopen("./arq/.txt", "w");
+        if(arq == NULL){
+            return 1;
+        }
+    }
